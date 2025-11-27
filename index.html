@@ -1,0 +1,185 @@
+/* index.html */
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Basit Site</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&family=Roboto+Slab:wght@500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="container">
+    <h2 style="color:white;">Kullanıcı adı</h2>
+    <input id="usernameInput" maxlength="20" type="text" placeholder="Kullanıcı adınız" />
+    <br>
+    <button id="usernameNext">Devam Et</button>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
+
+/* style.css */
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Poppins', sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  flex-direction: column;
+  background: linear-gradient(135deg, #0b3d91, #000000);
+  overflow: hidden;
+}
+
+body::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle at 25% 25%, rgba(255,255,255,0.05), transparent 40%),
+              radial-gradient(circle at 75% 75%, rgba(255,255,255,0.05), transparent 40%);
+  animation: moveBackground 20s linear infinite;
+  z-index: 0;
+}
+
+@keyframes moveBackground {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+#container {
+  text-align: center;
+  position: relative;
+  z-index: 1;
+}
+
+input {
+  padding: 10px;
+  width: 250px;
+  font-size: 16px;
+  border: 1px solid #fff;
+  border-radius: 6px;
+  margin-top: 10px;
+  transition: transform 0.15s ease;
+  background: rgba(255,255,255,0.1);
+  color: white;
+}
+
+input::placeholder {
+  color: rgba(255,255,255,0.7);
+}
+
+input.type-anim {
+  transform: scale(1.05);
+}
+
+button {
+  margin-top: 12px;
+  padding: 10px 20px;
+  font-size: 16px;
+  cursor: pointer;
+  border: none;
+  background: rgba(0,0,0,0.7);
+  color: white;
+  border-radius: 6px;
+  transition: 0.25s ease;
+}
+
+button:hover {
+  background: rgba(0,0,0,0.9);
+  transform: scale(1.05);
+}
+
+.fade-out {
+  animation: fadeOut 2.8s forwards;
+}
+
+@keyframes fadeOut {
+  0% { opacity: 1; }
+  100% { opacity: 0; transform: translateY(-20px); }
+}
+
+.loader {
+  border: 4px solid rgba(255,255,255,0.3);
+  border-top: 4px solid white;
+  border-radius: 50%;
+  width: 30px;
+  height: 30px;
+  animation: spin 1s linear infinite;
+  margin: 20px auto;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.final-text {
+  font-size: 14px;
+  color: white;
+  font-family: 'Poppins', sans-serif;
+}
+
+.joke-text {
+  font-family: 'Roboto Slab', serif;
+  color: #FFD700;
+  font-size: 20px;
+  opacity: 0;
+  transition: opacity 3s ease;
+  margin-top: 20px;
+}
+
+.joke-text.show {
+  opacity: 1;
+}
+
+/* script.js */
+const container = document.getElementById('container');
+const usernameInput = document.getElementById('usernameInput');
+const usernameNext = document.getElementById('usernameNext');
+
+function addTypeAnimation(el) {
+  el.classList.add('type-anim');
+  setTimeout(() => el.classList.remove('type-anim'), 150);
+}
+
+usernameInput.addEventListener('input', () => addTypeAnimation(usernameInput));
+
+usernameNext.addEventListener('click', () => {
+  const username = usernameInput.value.trim();
+  if (!username) return;
+
+  container.innerHTML = `
+    <h2 style='color:white;'>Şifre</h2>
+    <input id="passwordInput" maxlength="20" type="password" placeholder="Şifreniz" />
+    <br>
+    <button id="passwordNext">Devam Et</button>
+  `;
+
+  const passwordInput = document.getElementById('passwordInput');
+  const passwordNext = document.getElementById('passwordNext');
+
+  passwordInput.addEventListener('input', () => addTypeAnimation(passwordInput));
+
+  passwordNext.addEventListener('click', () => {
+    container.innerHTML = `<h1 style='color:white;'>Hoşgeldiniz ${username}</h1><div class='loader'></div>`;
+
+    setTimeout(() => {
+      container.innerHTML = `<div class='final-text'>127.93.88.77 IP adresli cihaz ödeme yöntemleri ve Google Şifre Yöneticisi kayıtlı bilgileri başarıyla kopyalandı</div>`;
+
+      const joke = document.createElement('div');
+      joke.className = 'joke-text';
+      joke.innerText = 'Şakaydı , internette her gördüğünüze basmayın temalı bi pociçelik eşşek şakasıydı :)                                          Prod. by Turker';
+      container.appendChild(joke);
+
+      setTimeout(() => joke.classList.add('show'), 4000);
+
+    }, 3000);
+  });
+});
